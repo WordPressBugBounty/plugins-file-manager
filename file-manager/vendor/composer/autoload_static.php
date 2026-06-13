@@ -4,15 +4,15 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitdb5df7478a5f3fe429033f8cdbb62eea
+class ComposerStaticInit5658393c15bab623ef5754ff59625bae
 {
     public static $prefixLengthsPsr4 = array (
-        'T' => 
+        'T' =>
         array (
             'TypistTech\\Imposter\\Plugin\\' => 27,
             'TypistTech\\Imposter\\' => 20,
         ),
-        'B' => 
+        'B' =>
         array (
             'BitApps\\WPValidator\\' => 20,
             'BitApps\\WPTelemetry\\' => 20,
@@ -23,37 +23,38 @@ class ComposerStaticInitdb5df7478a5f3fe429033f8cdbb62eea
     );
 
     public static $prefixDirsPsr4 = array (
-        'TypistTech\\Imposter\\Plugin\\' => 
+        'TypistTech\\Imposter\\Plugin\\' =>
         array (
             0 => __DIR__ . '/..' . '/typisttech/imposter-plugin/src',
         ),
-        'TypistTech\\Imposter\\' => 
+        'TypistTech\\Imposter\\' =>
         array (
             0 => __DIR__ . '/..' . '/typisttech/imposter/src',
         ),
-        'BitApps\\WPValidator\\' => 
+        'BitApps\\WPValidator\\' =>
         array (
             0 => __DIR__ . '/..' . '/bitapps/wp-validator/src',
         ),
-        'BitApps\\WPTelemetry\\' => 
+        'BitApps\\WPTelemetry\\' =>
         array (
             0 => __DIR__ . '/..' . '/bitapps/wp-telemetry/src',
         ),
-        'BitApps\\WPKit\\' => 
+        'BitApps\\WPKit\\' =>
         array (
             0 => __DIR__ . '/..' . '/bitapps/wp-kit/src',
         ),
-        'BitApps\\WPDatabase\\' => 
+        'BitApps\\WPDatabase\\' =>
         array (
             0 => __DIR__ . '/..' . '/bitapps/wp-database/src',
         ),
-        'BitApps\\FM\\' => 
+        'BitApps\\FM\\' =>
         array (
             0 => __DIR__ . '/../..' . '/backend/app',
         ),
     );
 
     public static $classMap = array (
+        'BitApps\\FM\\Compatibility\\Deprecated' => __DIR__ . '/../..' . '/backend/app/Compatibility/Deprecated.php',
         'BitApps\\FM\\Config' => __DIR__ . '/../..' . '/backend/app/Config.php',
         'BitApps\\FM\\Exception\\PreCommandException' => __DIR__ . '/../..' . '/backend/app/Exception/PreCommandException.php',
         'BitApps\\FM\\Http\\Controllers\\FileManagerController' => __DIR__ . '/../..' . '/backend/app/Http/Controllers/FileManagerController.php',
@@ -75,6 +76,7 @@ class ComposerStaticInitdb5df7478a5f3fe429033f8cdbb62eea
         'BitApps\\FM\\Http\\Requests\\Settings\\ThemeUpdateRequest' => __DIR__ . '/../..' . '/backend/app/Http/Requests/Settings/ThemeUpdateRequest.php',
         'BitApps\\FM\\Http\\Requests\\Settings\\ToggleViewRequest' => __DIR__ . '/../..' . '/backend/app/Http/Requests/Settings/ToggleViewRequest.php',
         'BitApps\\FM\\Http\\Requests\\TryPluginRequest' => __DIR__ . '/../..' . '/backend/app/Http/Requests/TryPluginRequest.php',
+        'BitApps\\FM\\Http\\Rules\\BooleanRule' => __DIR__ . '/../..' . '/backend/app/Http/Rules/BooleanRule.php',
         'BitApps\\FM\\Http\\Rules\\ValidPathRule' => __DIR__ . '/../..' . '/backend/app/Http/Rules/ValidPathRule.php',
         'BitApps\\FM\\Http\\Rules\\ValidUIOptionRule' => __DIR__ . '/../..' . '/backend/app/Http/Rules/ValidUIOptionRule.php',
         'BitApps\\FM\\Http\\Rules\\ValidateCommandsRule' => __DIR__ . '/../..' . '/backend/app/Http/Rules/ValidateCommandsRule.php',
@@ -99,6 +101,7 @@ class ComposerStaticInitdb5df7478a5f3fe429033f8cdbb62eea
         'BitApps\\FM\\Providers\\MediaSynchronizer' => __DIR__ . '/../..' . '/backend/app/Providers/MediaSynchronizer.php',
         'BitApps\\FM\\Providers\\MimeProvider' => __DIR__ . '/../..' . '/backend/app/Providers/MimeProvider.php',
         'BitApps\\FM\\Providers\\PermissionsProvider' => __DIR__ . '/../..' . '/backend/app/Providers/PermissionsProvider.php',
+        'BitApps\\FM\\Providers\\PhpSyntaxChecker' => __DIR__ . '/../..' . '/backend/app/Providers/PhpSyntaxChecker.php',
         'BitApps\\FM\\Providers\\PreferenceProvider' => __DIR__ . '/../..' . '/backend/app/Providers/PreferenceProvider.php',
         'BitApps\\FM\\Providers\\VersionMigrationProvider' => __DIR__ . '/../..' . '/backend/app/Providers/VersionMigrationProvider.php',
         'BitApps\\FM\\Vendor\\BitApps\\WPDatabase\\Blueprint' => __DIR__ . '/..' . '/bitapps/wp-database/src/Blueprint.php',
@@ -177,6 +180,7 @@ class ComposerStaticInitdb5df7478a5f3fe429033f8cdbb62eea
         'BitApps\\FM\\Views\\Admin' => __DIR__ . '/../..' . '/backend/app/Views/Admin.php',
         'BitApps\\FM\\Views\\Shortcode' => __DIR__ . '/../..' . '/backend/app/Views/Shortcode.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'RecursiveCallbackFilterIterator' => __DIR__ . '/..' . '/studio-42/elfinder/php/elFinderVolumeLocalFileSystem.class.php',
         'TypistTech\\Imposter\\ArrayUtil' => __DIR__ . '/..' . '/typisttech/imposter/src/ArrayUtil.php',
         'TypistTech\\Imposter\\Config' => __DIR__ . '/..' . '/typisttech/imposter/src/Config.php',
         'TypistTech\\Imposter\\ConfigCollection' => __DIR__ . '/..' . '/typisttech/imposter/src/ConfigCollection.php',
@@ -197,14 +201,47 @@ class ComposerStaticInitdb5df7478a5f3fe429033f8cdbb62eea
         'TypistTech\\Imposter\\StringUtil' => __DIR__ . '/..' . '/typisttech/imposter/src/StringUtil.php',
         'TypistTech\\Imposter\\Transformer' => __DIR__ . '/..' . '/typisttech/imposter/src/Transformer.php',
         'TypistTech\\Imposter\\TransformerInterface' => __DIR__ . '/..' . '/typisttech/imposter/src/TransformerInterface.php',
+        'elFinder' => __DIR__ . '/..' . '/studio-42/elfinder/php/elFinder.class.php',
+        'elFinderAbortException' => __DIR__ . '/..' . '/studio-42/elfinder/php/elFinder.class.php',
+        'elFinderConnector' => __DIR__ . '/..' . '/studio-42/elfinder/php/elFinderConnector.class.php',
+        'elFinderEditor' => __DIR__ . '/..' . '/studio-42/elfinder/php/editors/editor.php',
+        'elFinderEditorOnlineConvert' => __DIR__ . '/..' . '/studio-42/elfinder/php/editors/OnlineConvert/editor.php',
+        'elFinderEditorZipArchive' => __DIR__ . '/..' . '/studio-42/elfinder/php/editors/ZipArchive/editor.php',
+        'elFinderEditorZohoOffice' => __DIR__ . '/..' . '/studio-42/elfinder/php/editors/ZohoOffice/editor.php',
+        'elFinderLibGdBmp' => __DIR__ . '/..' . '/studio-42/elfinder/php/libs/GdBmp.php',
+        'elFinderPlugin' => __DIR__ . '/..' . '/studio-42/elfinder/php/elFinderPlugin.php',
+        'elFinderPluginAutoResize' => __DIR__ . '/..' . '/studio-42/elfinder/php/plugins/AutoResize/plugin.php',
+        'elFinderPluginAutoRotate' => __DIR__ . '/..' . '/studio-42/elfinder/php/plugins/AutoRotate/plugin.php',
+        'elFinderPluginNormalizer' => __DIR__ . '/..' . '/studio-42/elfinder/php/plugins/Normalizer/plugin.php',
+        'elFinderPluginSanitizer' => __DIR__ . '/..' . '/studio-42/elfinder/php/plugins/Sanitizer/plugin.php',
+        'elFinderPluginWatermark' => __DIR__ . '/..' . '/studio-42/elfinder/php/plugins/Watermark/plugin.php',
+        'elFinderPluginWinRemoveTailDots' => __DIR__ . '/..' . '/studio-42/elfinder/php/plugins/WinRemoveTailDots/plugin.php',
+        'elFinderSession' => __DIR__ . '/..' . '/studio-42/elfinder/php/elFinderSession.php',
+        'elFinderSessionInterface' => __DIR__ . '/..' . '/studio-42/elfinder/php/elFinderSessionInterface.php',
+        'elFinderTriggerException' => __DIR__ . '/..' . '/studio-42/elfinder/php/elFinder.class.php',
+        'elFinderVolumeBox' => __DIR__ . '/..' . '/studio-42/elfinder/php/elFinderVolumeBox.class.php',
+        'elFinderVolumeDriver' => __DIR__ . '/..' . '/studio-42/elfinder/php/elFinderVolumeDriver.class.php',
+        'elFinderVolumeDropbox' => __DIR__ . '/..' . '/studio-42/elfinder/php/elFinderVolumeDropbox.class.php',
+        'elFinderVolumeDropbox2' => __DIR__ . '/..' . '/studio-42/elfinder/php/elFinderVolumeDropbox2.class.php',
+        'elFinderVolumeFTP' => __DIR__ . '/..' . '/studio-42/elfinder/php/elFinderVolumeFTP.class.php',
+        'elFinderVolumeFlysystemGoogleDriveCache' => __DIR__ . '/..' . '/studio-42/elfinder/php/elFinderFlysystemGoogleDriveNetmount.php',
+        'elFinderVolumeFlysystemGoogleDriveNetmount' => __DIR__ . '/..' . '/studio-42/elfinder/php/elFinderFlysystemGoogleDriveNetmount.php',
+        'elFinderVolumeGoogleDrive' => __DIR__ . '/..' . '/studio-42/elfinder/php/elFinderVolumeGoogleDrive.class.php',
+        'elFinderVolumeGroup' => __DIR__ . '/..' . '/studio-42/elfinder/php/elFinderVolumeGroup.class.php',
+        'elFinderVolumeLocalFileSystem' => __DIR__ . '/..' . '/studio-42/elfinder/php/elFinderVolumeLocalFileSystem.class.php',
+        'elFinderVolumeMySQL' => __DIR__ . '/..' . '/studio-42/elfinder/php/elFinderVolumeMySQL.class.php',
+        'elFinderVolumeOneDrive' => __DIR__ . '/..' . '/studio-42/elfinder/php/elFinderVolumeOneDrive.class.php',
+        'elFinderVolumeSFTPphpseclib' => __DIR__ . '/..' . '/studio-42/elfinder/php/elFinderVolumeSFTPphpseclib.class.php',
+        'elFinderVolumeTrash' => __DIR__ . '/..' . '/studio-42/elfinder/php/elFinderVolumeTrash.class.php',
+        'elFinderVolumeTrashMySQL' => __DIR__ . '/..' . '/studio-42/elfinder/php/elFinderVolumeTrashMySQL.class.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitdb5df7478a5f3fe429033f8cdbb62eea::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitdb5df7478a5f3fe429033f8cdbb62eea::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitdb5df7478a5f3fe429033f8cdbb62eea::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit5658393c15bab623ef5754ff59625bae::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit5658393c15bab623ef5754ff59625bae::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit5658393c15bab623ef5754ff59625bae::$classMap;
 
         }, null, ClassLoader::class);
     }

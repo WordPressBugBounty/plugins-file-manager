@@ -2,6 +2,10 @@
 
 namespace BitApps\FM\Http\Controllers;
 
+if (! \defined('ABSPATH')) {
+    exit;
+}
+
 use BitApps\FM\Config;
 use BitApps\FM\Http\Requests\Log\DeleteLogRequest;
 use BitApps\FM\Http\Services\LogService;
@@ -32,7 +36,9 @@ final class LogController
 
     public function delete(DeleteLogRequest $request)
     {
-        $validatedIds = array_map(function($id) { return intval($id);}, $request->ids);
+        $validatedIds = array_map(function ($id) {
+            return \intval($id);
+        }, $request->ids);
         $status = $this->logger->delete($validatedIds);
         if ($status) {
             return Response::success([])->message('log deleted successfully');

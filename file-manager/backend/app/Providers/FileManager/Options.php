@@ -69,6 +69,13 @@ class Options
      */
     private $_commonTempPath;
 
+    /*
+     * Thumbnail path.
+     *
+     * Default value: file-manager upload directory + '/.tmb'
+     */
+    private $_tmbPath;
+
     /**
      * Connection flag files path that connection check of current request.
      *  A file is created every time an access is made to this location and it is deleted at the end of the request.
@@ -191,6 +198,20 @@ class Options
         return $this;
     }
 
+    public function setCommonTempPath($path)
+    {
+        $this->_commonTempPath = $path;
+
+        return $this;
+    }
+
+    public function setThumbPath($path)
+    {
+        $this->_tmbPath = $path;
+
+        return $this;
+    }
+
     public function getRoots()
     {
         $roots = [];
@@ -236,6 +257,10 @@ class Options
             $options['commonTempPath'] = $this->_commonTempPath;
         }
 
+        if (isset($this->_tmbPath)) {
+            $options['tmbPath'] = $this->_tmbPath;
+        }
+
         if (isset($this->_connectionFlagsPath)) {
             $options['connectionFlagsPath'] = $this->_connectionFlagsPath;
         }
@@ -266,6 +291,7 @@ class Options
 
         $options['roots'] = Hooks::applyFilter(Config::withPrefix('filter_volumes'), $this->getRoots());
 
+        /** @deprecated since 6.8.9, use filter 'bitapps_fm_filter_options' instead */
         $filteredOptions = Hooks::applyFilter('fm_options_filter', $options);
 
         $filteredOptions = Hooks::applyFilter(Config::withPrefix('filter_options'), $filteredOptions);

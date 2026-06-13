@@ -4,7 +4,7 @@ namespace BitApps\FM\Providers;
 
 use BitApps\FM\Exception\PreCommandException;
 use BitApps\FM\Plugin;
-use BitApps\FM\Vendor\BitApps\WPKit\Utils\Capabilities;
+use WP_Error;
 
 \defined('ABSPATH') or exit();
 class FileEditValidator
@@ -23,60 +23,25 @@ class FileEditValidator
         // Checking syntax for PHP file.
         if (strpos($args['content'], '<?php') !== false) {
             try {
-                $this->checkSyntax($args['content'], wp_basename($volume->getPath($args['target'])));
+                $this->checkSyntax($args['content'], $volume->getPath($args['target']));
             } catch (PreCommandException $th) {
                 return $th->getError();
             }
         }
     }
 
-    public function checkSyntax($content, $fileName)
+    public function checkSyntax($content, $realFile)
     {
-        $error = '';
-
-        if (
-            (!\function_exists('exec')  && Capabilities::check('install_plugins'))
-            || (\defined('BFM_DISABLE_SYNTAX_CHECK') && BFM_DISABLE_SYNTAX_CHECK)
-            ) {
+        if (\defined('BITAPPS_FM_FM_DISABLE_SYNTAX_CHECK') && BITAPPS_FM_FM_DISABLE_SYNTAX_CHECK) {
             return;
-        } else if (!\function_exists('exec')) {
-            $error = __('exec() is required for php syntax check');
-        } else {
-            $fp           = tmpfile();
-            $metaData     = stream_get_meta_data($fp);
-            $tempFilePath = $metaData['uri'];
-            fwrite($fp, $content);
-            exec('php -l ' . escapeshellarg($tempFilePath), $output, $return);
-            fclose($fp);
-            
-            $errorMessages = [];
-
-            foreach ($output as $result) {
-                if (
-                    strpos($result, 'No syntax errors detected') !== false
-                || $result == ''
-                ) {
-                    continue;
-                }
-
-                if (strpos($result, 'Errors parsing') !== false) {
-                    $error = wp_sprintf(
-                        // translators: 1: Temporary file path
-                        __('Errors parsing the file [ %s ] as php script', 'file-manager'),
-                        $fileName
-                    );
-                } else {
-                    $errorMessages[] = $result;
-                }
-            }
-
-            if ($return !== 0 && !empty($errorMessages)) {
-                $error = !\is_string($errorMessages[0]) ? json_encode($errorMessages[0]) : $errorMessages[0];
-            }
         }
 
-        if (!empty($error)) {
-            throw new PreCommandException(esc_html($error));
+        $wpError = (new PhpSyntaxChecker())->check($content, $realFile);
+
+        if ($wpError instanceof WP_Error) {
+            $message = $wpError->get_error_message();
+
+            throw new PreCommandException(esc_html($message));
         }
     }
 

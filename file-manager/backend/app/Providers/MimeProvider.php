@@ -2,6 +2,8 @@
 
 namespace BitApps\FM\Providers;
 
+use BitApps\FM\Config;
+
 \defined('ABSPATH') or exit();
 class MimeProvider
 {
@@ -12,13 +14,14 @@ class MimeProvider
         if ($mimePath) {
             $this->_mimePath = $mimePath;
         } else {
-            $this->_mimePath = BFM_FINDER_DIR . 'php' . DIRECTORY_SEPARATOR . 'mime.types';
+            $this->_mimePath = Config::getFinderDirectory() . DIRECTORY_SEPARATOR . 'php' . DIRECTORY_SEPARATOR . 'mime.types';
         }
     }
 
     public function getTypes()
     {
         $mimeList = [];
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
         $fp       = fopen($this->_mimePath, 'r');
         if ($fp) {
             while (($line = fgets($fp)) !== false) {

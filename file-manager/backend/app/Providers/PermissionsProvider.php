@@ -4,9 +4,13 @@ namespace BitApps\FM\Providers;
 
 use BitApps\FM\Config;
 use BitApps\FM\Exception\PreCommandException;
+
+use function BitApps\FM\Functions\fileSystemAdapter;
+
 use BitApps\FM\Plugin;
 use BitApps\FM\Vendor\BitApps\WPKit\Helpers\Arr;
 use BitApps\FM\Vendor\BitApps\WPKit\Utils\Capabilities;
+
 use WP_User;
 
 \defined('ABSPATH') || exit();
@@ -111,6 +115,7 @@ class PermissionsProvider
             'rename', // rename
             'archive', // archive
             'extract',// extract
+            'emailto', // client-only: open mailto link for selected file
         ];
     }
 
@@ -125,7 +130,7 @@ class PermissionsProvider
         $permissions['folder_options']           = 'common'; // common | role | user
         $permissions['by_role']['administrator'] = [
             'commands' => $this->allCommands(),
-            'path'     => FM_UPLOAD_BASE_DIR,
+            'path'     => Config::uploadBaseDir(),
         ];
 
         return $permissions;
@@ -160,7 +165,7 @@ class PermissionsProvider
             return $this->_preferences->getRootUrl();
         }
 
-        return home_url() . '/' . str_replace([ABSPATH, '\\'], ['', '/'], $this->getPath());
+        return Config::uploadBaseURL();
     }
 
     public function getVolumeAlias()
@@ -170,12 +175,12 @@ class PermissionsProvider
 
     public function getDefaultPublicRootPath()
     {
-        return FM_UPLOAD_BASE_DIR;
+        return Config::uploadBaseDir();
     }
 
     public function getDefaultPublicRootURL()
     {
-        return FM_UPLOAD_BASE_URL;
+        return Config::uploadBaseURL();
     }
 
     public function getPublicRootPath()
@@ -196,11 +201,15 @@ class PermissionsProvider
     {
         $defaultPath = $this->getPublicRootPath();
         $rootPath    = wp_unslash($defaultPath) . DIRECTORY_SEPARATOR . "{$type}_{$criteria}";
-        if (!file_exists($rootPath) && is_dir($defaultPath) && is_writable($defaultPath)) {
+        if (
+            !fileSystemAdapter()->exists($rootPath)
+            && fileSystemAdapter()->is_dir($defaultPath)
+            && fileSystemAdapter()->is_writable($defaultPath)
+        ) {
             wp_mkdir_p($rootPath);
         }
 
-        if (!file_exists($rootPath) || !is_dir($rootPath) || !is_readable($rootPath)) {
+        if (!fileSystemAdapter()->exists($rootPath) || !fileSystemAdapter()->is_dir($rootPath) || !fileSystemAdapter()->is_readable($rootPath)) {
             $rootPath = '';
         }
 
@@ -493,7 +502,7 @@ class PermissionsProvider
             $action = sanitize_key($_REQUEST['action']);
         }
 
-        return is_user_logged_in() && $action === 'bit_fm_connector';
+        return is_user_logged_in() && $action === 'bitapps_fm_connector';
     }
 
     public function isRequestForShortcode()

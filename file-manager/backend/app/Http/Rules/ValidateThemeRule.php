@@ -2,8 +2,12 @@
 
 namespace BitApps\FM\Http\Rules;
 
-use BitApps\FM\Vendor\BitApps\WPValidator\Rule;
+if (! \defined('ABSPATH')) {
+    exit;
+}
+
 use BitApps\FM\Plugin;
+use BitApps\FM\Vendor\BitApps\WPValidator\Rule;
 
 class ValidateThemeRule extends Rule
 {

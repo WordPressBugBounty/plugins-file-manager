@@ -2,7 +2,10 @@
 
 namespace BitApps\FM\Http\Controllers;
 
-use BitApps\FM\Vendor\BitApps\WPKit\Http\Response;
+if (! \defined('ABSPATH')) {
+    exit;
+}
+
 use BitApps\FM\Http\Requests\Settings\LangUpdateRequest;
 use BitApps\FM\Http\Requests\Settings\SettingsRequest;
 use BitApps\FM\Http\Requests\Settings\SettingsUpdateRequest;
@@ -10,6 +13,7 @@ use BitApps\FM\Http\Requests\Settings\ThemeUpdateRequest;
 use BitApps\FM\Http\Requests\Settings\ToggleViewRequest;
 use BitApps\FM\Plugin;
 use BitApps\FM\Providers\PreferenceProvider;
+use BitApps\FM\Vendor\BitApps\WPKit\Http\Response;
 
 final class SettingsController
 {
@@ -83,10 +87,10 @@ final class SettingsController
         $prefs   = Plugin::instance()->preferences();
         $prefs->setTheme($reqData['theme']);
         if ($prefs->saveOptions()) {
-            return Response::success([])->message(__('Theme updated successfully', 'file-manger'));
+            return Response::success([])->message(__('Theme updated successfully', 'file-manager'));
         }
 
-        return Response::error([])->message(__('Failed to update theme', 'file-manger'));
+        return Response::error([])->message(__('Failed to update theme', 'file-manager'));
     }
 
     public function getLanguages()
@@ -100,9 +104,9 @@ final class SettingsController
         $prefs   = Plugin::instance()->preferences();
         $prefs->setLang($reqData['lang']);
         if ($prefs->saveOptions()) {
-            return Response::success([])->message(__('Language updated successfully', 'file-manger'));
+            return Response::success([])->message(__('Language updated successfully', 'file-manager'));
         }
 
-        return Response::error([])->message(__('Failed to update language', 'file-manger'));
+        return Response::error([])->message(__('Failed to update language', 'file-manager'));
     }
 }

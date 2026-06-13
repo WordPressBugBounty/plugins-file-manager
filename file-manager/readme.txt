@@ -3,9 +3,9 @@
 Contributors: bitpressadmin, akaioum, aihimel
 Tags: file manager, wp file manager, wordpress file manager, files, ftp
 Requires at least: 5.0
-Tested up to: 6.8.3
+Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 6.8.6
+Stable tag: 6.8.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -130,7 +130,7 @@ Use-case: Easily view Page Builder, WooCommerce, or LMS folder usage.
 ### Video & Audio Preview/Play
 
 Preview and play video/audio files without leaving WordPress.
-
+updated elfinder to 2.1.66
 ### File Search & Sort
 
 Efficiently search and sort to locate any file or folder.  
@@ -304,7 +304,59 @@ Yes, It is possible to edit writeable files in the wordpress directory using cod
 
 == Upgrade Notice ==
 
+== External services ==
+
+This plugin sends data to external services for certain features. Below is a summary of each service, what data is sent, and links to their terms and privacy policies.
+
+**Dropbox** — Cloud file storage integration via OAuth/API. Authentication tokens are sent to Dropbox during the OAuth connection flow. No file content is sent unless the user explicitly uploads or downloads files through the integration.
+* Terms: https://www.dropbox.com/terms
+* Privacy: https://www.dropbox.com/privacy
+
+**Box** — Cloud file storage integration via OAuth/API. Authentication tokens are sent to Box during the OAuth connection flow. No file content is sent unless the user explicitly uploads or downloads files through the integration.
+* Terms: https://www.box.com/legal/terms
+* Privacy: https://www.box.com/legal/privacypolicy
+
+**Zoho Office Integrator** — Online document editing service. File data is sent to Zoho servers when a user opens a document for editing through the integration.
+* Terms: https://www.zoho.com/terms.html
+* Privacy: https://www.zoho.com/privacy.html
+
+**OneDrive (Microsoft)** — Cloud file storage integration via OAuth/API. Authentication tokens are sent to Microsoft during the OAuth connection flow. No file content is sent unless the user explicitly uploads or downloads files through the integration.
+* Terms: https://www.microsoft.com/servicesagreement
+* Privacy: https://privacy.microsoft.com/
+
+**Online-Convert** — File format conversion API. File data is sent to Online-Convert servers when a user converts a file to a different format through the integration.
+* Terms: https://www.online-convert.com/terms
+* Privacy: https://www.online-convert.com/privacy
+
+**Photopea** — Online image editor opened in an iframe. When a user clicks Edit on a supported image file and chooses the Photopea editor, the image is sent to Photopea's hosted service for editing and the result returned. No file data is sent unless the user explicitly opens an image with this editor.
+* Terms: https://www.photopea.com/api/accounts
+* Privacy: https://www.photopea.com/api/accounts
+
+**Pixo** — Online image editor opened in an iframe. Requires a Pixo API key configured by the site admin. When a user clicks Edit on a supported image and chooses Pixo, the image is sent to Pixo's hosted service for editing and the result returned. No file data is sent unless the user explicitly opens an image with this editor.
+* Terms: https://pixoeditor.com/terms-of-service/
+* Privacy: https://pixoeditor.com/privacy-policy/
+
 == Changelog ==
+
+= 6.8.9 =
+- Fix: Minimized editor windows now appear as a floating dock at the bottom of the screen
+- Fix: Double-clicking a file now opens it in the code editor
+- Fix: Editor dialog z-index layering and viewport height
+- Fix: ESC key handling
+- Fix: PHP syntax check via loopback request to prevent saving files with fatal errors
+- Fix: WordPress.org plugin review team issues
+- Refactor: Consistent function, constant, and option name prefixes across the codebase
+- Refactor: Introduced Compatibility and Deprecated classes for deprecation handling
+- Chore: Tested with WordPress 7.0
+- Chore: Updated elfinder to 2.1.67
+- Chore: Updated php packages
+
+= 6.8.8 =
+- fix: file manager not showing up due to version mismatch
+
+= 6.8.7 =
+- chore: updated elfinder to 2.1.66
+- chore: updated php packages
 
 = 6.8.5 =
 - chore: revamped UI

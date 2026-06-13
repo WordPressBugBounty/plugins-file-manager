@@ -2,15 +2,19 @@
 
 namespace BitApps\FM\Http\Requests\Settings;
 
+if (! \defined('ABSPATH')) {
+    exit;
+}
+
+use BitApps\FM\Http\Rules\ValidateThemeRule;
 use BitApps\FM\Vendor\BitApps\WPKit\Http\Request\Request;
 use BitApps\FM\Vendor\BitApps\WPKit\Utils\Capabilities;
-use BitApps\FM\Http\Rules\ValidateThemeRule;
 
 class ThemeUpdateRequest extends Request
 {
     public function authorize()
     {
-        return Capabilities::filter('bitapps_fm__can_change_theme');
+        return Capabilities::filter('bitapps_fm_can_change_theme');
     }
 
     public function rules()

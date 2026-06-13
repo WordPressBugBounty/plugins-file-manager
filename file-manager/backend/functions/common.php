@@ -2,11 +2,16 @@
 
 namespace BitApps\FM\Functions;
 
+if (! \defined('ABSPATH')) {
+    exit;
+}
+
+use BitApps\FM\Config;
 use BitApps\FM\Plugin;
 
 function view($path)
 {
-    $pathString = BFM_VIEW_DIR;
+    $pathString = Config::get('VIEW_DIR');
 
     foreach (explode('.', $path) as $dir) {
         $pathString = $pathString . DIRECTORY_SEPARATOR . $dir;
@@ -65,10 +70,21 @@ function validatePath($path, $for = '')
                 </div>
             </div><?php view('admin.sidebar'); ?>
         </div>
-        <?php view('admin.footer'); ?>
-<?php
+        <?php view('admin.footer');
         wp_die();
     }
 
     return $realPath;
+}
+
+function fileSystemAdapter()
+{
+    global $wp_filesystem;
+
+    if (empty($wp_filesystem)) {
+        require_once ABSPATH . '/wp-admin/includes/file.php';
+        WP_Filesystem();
+    }
+
+    return $wp_filesystem;
 }

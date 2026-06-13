@@ -3,10 +3,10 @@
 namespace BitApps\FM\Providers;
 
 use BitApps\FM\Config;
-use BitApps\FM\Vendor\BitApps\WPKit\Http\RequestType;
-use BitApps\FM\Vendor\BitApps\WPKit\Utils\Capabilities;
 use BitApps\FM\Plugin;
 use BitApps\FM\Providers\FileManager\ClientOptions;
+use BitApps\FM\Vendor\BitApps\WPKit\Http\RequestType;
+use BitApps\FM\Vendor\BitApps\WPKit\Utils\Capabilities;
 
 \defined('ABSPATH') || exit();
 class PreferenceProvider
@@ -40,7 +40,7 @@ class PreferenceProvider
             'language'           => 'en',
             'size'               => [
                 'width'  => 'auto',
-                'height' => '500',
+                'height' => 'auto',
             ],
             'default_view_type'  => 'icons',
             'display_ui_options' => [
@@ -75,7 +75,7 @@ class PreferenceProvider
         }
 
         $this->_availableThemes = [];
-        $themeBase              = BFM_ROOT_DIR . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'themes';
+        $themeBase              = Config::get('ASSET_DIR') . DIRECTORY_SEPARATOR . 'themes';
         $themeDirs              = scandir($themeBase);
 
         foreach ($themeDirs as $theme) {
@@ -96,7 +96,7 @@ class PreferenceProvider
                          . $variant
                          . '.json'
                     )) {
-                    $this->_availableThemes[$variant] = BFM_ASSET_URL . "themes/{$theme}/{$variant}/{$variant}.json";
+                    $this->_availableThemes[$variant] = Config::get('ASSET_URI') . "/themes/{$theme}/{$variant}/{$variant}.json";
                 }
             }
         }
@@ -153,7 +153,7 @@ class PreferenceProvider
     {
         $this->preferences['theme'] = $theme;
     }
- 
+
     /**
      * Sets Link Path Visibility
      *
@@ -387,7 +387,7 @@ class PreferenceProvider
                 'zu'    => __('Zulu', 'file-manager'),
             ];
 
-            $dirs = scandir(BFM_FINDER_DIR . 'js/i18n');
+            $dirs = scandir(Config::getFinderDirectory() . '/js/i18n');
             foreach ($dirs as $lang) {
                 if (\in_array($lang, ['.', '..', 'help'])) {
                     continue;
@@ -423,7 +423,7 @@ class PreferenceProvider
     {
         $selectedCode = $this->getDefaultLangCode();
         if (isset($this->preferences['language'])
-        && is_string($this->preferences['language'])
+        && \is_string($this->preferences['language'])
         && isset($this->availableLanguages()[$this->preferences['language']])
         ) {
             $selectedCode = esc_attr($this->preferences['language']);
@@ -434,10 +434,10 @@ class PreferenceProvider
 
     public function getLangUrl()
     {
-        $langUrl = BFM_FINDER_URL . 'js/i18n/elfinder.' . $this->getLangCode() . '.js';
+        $langUrl = Config::getFinderUrl() . '/js/i18n/elfinder.' . $this->getLangCode() . '.js';
 
-        if (file_exists($langUrl)) {
-            $langUrl = BFM_FINDER_URL . 'js/i18n/elfinder.en.js';
+        if (!file_exists($langUrl)) {
+            $langUrl = Config::getFinderUrl() . '/js/i18n/elfinder.LANG.js';
         }
 
         return esc_attr($langUrl);
@@ -553,8 +553,13 @@ class PreferenceProvider
 
     public function getHeight()
     {
-        return isset($this->preferences['size']['height'])
-        ? esc_attr($this->preferences['size']['height']) : '500';
+        if (!isset($this->preferences['size']['height'])) {
+            return 'auto';
+        }
+
+        $height = esc_attr($this->preferences['size']['height']);
+
+        return $height === '500' ? 'auto' : $height;
     }
 
     public function setVisibilityOfHiddenFile($visibility)
@@ -587,7 +592,7 @@ class PreferenceProvider
 
     public function toggleWpMediaSync($sync)
     {
-        $this->preferences['wp_media_sync'] = (bool)$sync;
+        $this->preferences['wp_media_sync'] = (bool) $sync;
     }
 
     public function setPermissionForTrashCreation($permission)
@@ -688,8 +693,41 @@ class PreferenceProvider
             'contextmenu',
             $this->finderContextMenu()
         );
+        $options->setOption('cdns', $this->finderCdns());
 
         return $options->getOptions();
+    }
+
+    public function finderCdns()
+    {
+        $base = Config::get('ASSET_URI') . '/libs/';
+
+        return [
+            'ace'        => $base . 'ace',
+            'codemirror' => includes_url('js/codemirror'),
+            'ckeditor'   => '',
+            'ckeditor5'  => '',
+            'tinymce'    => includes_url('js/tinymce'),
+            'simplemde'  => $base . 'simplemde',
+            'fabric'     => $base . 'fabric',
+            'fabric16'   => '',
+            'tui'        => $base . 'tui',
+            'hls'        => $base . 'hls/hls.min.js',
+            'dash'       => '',
+            'flv'        => $base . 'flv/flv.min.js',
+            'videojs'    => '',
+            'prettify'   => $base . 'prettify/run_prettify.js',
+            'psd'        => $base . 'psd/psd.min.js',
+            'rar'        => $base . 'rar/rar.js',
+            'zlibUnzip'  => $base . 'zlib/unzip.min.js',
+            'zlibGunzip' => $base . 'zlib/gunzip.min.js',
+            'bzip2'      => $base . 'bzip2/bzip2.js',
+            'marked'     => $base . 'marked/marked.min.js',
+            'sparkmd5'   => $base . 'spark-md5/spark-md5.min.js',
+            'jssha'      => $base . 'jssha/sha.min.js',
+            'amr'        => $base . 'amr/opencore-amr.min.js',
+            'tiff'       => $base . 'tiff/tiff.min.js',
+        ];
     }
 
     public function finderContextMenu()
@@ -726,6 +764,13 @@ class PreferenceProvider
             $commandOptions['info']['hideItems'][] = 'link';
             $commandOptions['info']['hideItems'][] = 'path';
         }
+
+        // Restrict TinyMCE to plugins/toolbar that WP core ships — prevents 404s for
+        // plugins like preview, searchreplace, codesample, table etc. that are absent.
+        $commandOptions['edit']['extraOptions']['tinymce'] = [
+            'plugins' => 'directionality fullscreen image link media charmap lists textcolor paste',
+            'toolbar' => 'formatselect | bold italic strikethrough forecolor backcolor | link image media | alignleft aligncenter alignright alignjustify | numlist bullist outdent indent | charmap | removeformat | fullscreen',
+        ];
 
         return $commandOptions;
     }

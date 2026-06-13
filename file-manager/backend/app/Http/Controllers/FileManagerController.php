@@ -2,14 +2,21 @@
 
 namespace BitApps\FM\Http\Controllers;
 
+if (! \defined('ABSPATH')) {
+    exit;
+}
+
 use BitApps\FM\Config;
 use BitApps\FM\Exception\PreCommandException;
+
+use function BitApps\FM\Functions\fileSystemAdapter;
+
 use BitApps\FM\Plugin;
 use BitApps\FM\Providers\FileManager\FileManagerProvider;
 use BitApps\FM\Providers\FileManager\FileRoot;
 use BitApps\FM\Providers\FileManager\Options;
 use BitApps\FM\Vendor\BitApps\WPKit\Utils\Capabilities;
-use Error;
+
 use Exception;
 
 final class FileManagerController
@@ -35,7 +42,7 @@ final class FileManagerController
 
     public function getFinderOptions()
     {
-        $finderOptions = new Options(is_user_logged_in() && \defined('WP_DEBUG') && WP_DEBUG);
+        $finderOptions = new Options(Config::isDev() ?? false);
 
         $finderOptions->setBind(
             'put.pre',
@@ -68,15 +75,27 @@ final class FileManagerController
             'zipdl.pre file.pre rename.pre put.pre rm.pre chmod.pre mkdir.pre mkfile.pre extract.pre',
             [Plugin::instance()->logger(), 'log']
         );
-        
+
         $finderOptions->setBind(
             'upload',
             [Plugin::instance()->logger(), 'logUpload']
         );
 
+        if (fileSystemAdapter()->is_writable(Config::uploadBaseDir() . '/.tmp/')) {
+            $finderOptions->setCommonTempPath(Config::uploadBaseDir() . '/.tmp/');
+        }
+
+        if (fileSystemAdapter()->is_writable(Config::uploadBaseDir() . '/.tmb/')) {
+            $finderOptions->setThumbPath(Config::uploadBaseDir() . '/.tmb/');
+        }
+
         $allVolumes         = $this->getFileRoots();
         $volumeCount        = \count($allVolumes);
         $invalidVolumeCount = 0;
+
+        $isTrashAllowed = Plugin::instance()->preferences()->isTrashAllowed();
+        $trashVolumes   = [];
+
         foreach ($allVolumes as $root) {
             if (!$root->isReadable()) {
                 $invalidVolumeCount++;
@@ -84,11 +103,36 @@ final class FileManagerController
                 continue;
             }
 
+            if ($isTrashAllowed) {
+                // Each volume gets its own trash folder so deletions are isolated.
+                // Trash driver uses id 't'; Nth trash volume root hash = "t{N}_Lw"
+                // (base64('/') = 'Lw', the encoded root-relative path '/').
+                $trashSeq  = \count($trashVolumes) + 1;
+                $trashHash = 't' . $trashSeq . '_Lw';
+                $trashDir  = Config::getTrashDir() . DIRECTORY_SEPARATOR . $trashSeq;
+
+                $root->setTrashHash($trashHash);
+                $trashVolumes[] = $trashDir;
+            }
+
             $finderOptions->setRoot($root);
         }
 
         if ($volumeCount === $invalidVolumeCount) {
             throw new PreCommandException(esc_html__('There is no readable volume. Please select an readable folder from settings', 'file-manager'));
+        }
+
+        foreach ($trashVolumes as $trashSeq => $trashDir) {
+            if (!is_dir($trashDir)) {
+                wp_mkdir_p($trashDir);
+            }
+
+            if (is_dir($trashDir)) {
+                $trashRoot = new FileRoot($trashDir, '', 'Trash', 'Trash');
+                // Explicitly set id so the volume hash is predictable: t{trashSeq}_Lw
+                $trashRoot->setOption('id', $trashSeq + 1);
+                $finderOptions->setRoot($trashRoot);
+            }
         }
 
         return $finderOptions;
@@ -107,7 +151,7 @@ final class FileManagerController
 
     public function getUrlByPath($path)
     {
-        return home_url(str_replace(ABSPATH, '', trailingslashit($path)));
+        return set_url_scheme(home_url(str_replace(ABSPATH, '', trailingslashit($path))), is_ssl() ? 'https' : 'http');
     }
 
     /**
@@ -177,8 +221,8 @@ final class FileManagerController
             $this->setAllowedFileType($baseRoot);
         }
 
-        if (is_writable(stripslashes($preferences->getRootPath()) . DIRECTORY_SEPARATOR . '.tmbPath')) {
-            $baseRoot->setOption('tmbPath', '.tmb');
+        if (fileSystemAdapter()->is_writable(stripslashes($preferences->getRootPath()) . DIRECTORY_SEPARATOR . '.tmbPath')) {
+            $baseRoot->setOption('tmbPath', Config::uploadBaseDir() . '/.tmb/');
         }
 
         $baseRoot->setAccessControl([$accessControlProvider, 'control']);
