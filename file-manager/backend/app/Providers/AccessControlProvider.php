@@ -88,17 +88,30 @@ class AccessControlProvider
             $cmd = 'edit';
         }
 
-        if (
-            $this->isNotRequiredCommandForAllPermission($cmd, $permissionProvider)
-             && !$permissionProvider->currentUserCanRun($cmd)) {
-            $error = wp_sprintf(
-                // translators: 1: elFInder Command
-                __(
-                    'You are not authorized to run this command [ %s ] on file manager',
-                    'file-manager'
-                ),
-                $cmd
-            );
+        if ($this->isNotRequiredCommandForAllPermission($cmd, $permissionProvider)) {
+            $elfinder = isset($args[1])    && $args[1] instanceof elFinder ? $args[1] : null;
+            $paths    = $elfinder !== null && isset($args[0]) && \is_array($args[0])
+                ? $this->resolveInvolvedPaths($args[0], $elfinder)
+                : [];
+
+            if (!empty($paths) && \in_array($cmd, $permissionProvider->allCommands(), true)) {
+                // Path-aware check is authoritative for managed commands when targets resolve.
+                $authorized = $this->isCommandAllowedForPaths($cmd, $paths, $permissionProvider);
+            } else {
+                // Non-managed command or no resolvable target: coarse union (admin + capability filter).
+                $authorized = $permissionProvider->currentUserCanRun($cmd);
+            }
+
+            if (!$authorized) {
+                $action = $permissionProvider->commandLabel($cmd);
+                $error  = $action !== ''
+                    ? wp_sprintf(
+                        // translators: 1: human-readable action, e.g. "edit files"
+                        __("You don't have permission to %s here.", 'file-manager'),
+                        $action
+                    )
+                    : __("You don't have permission to do that here.", 'file-manager');
+            }
         }
 
         if ($command == 'file' && $this->isFileAllowedToOpen($args)) {
@@ -221,6 +234,52 @@ class AccessControlProvider
         if (\count($this->scannedResult) > 0) {
             throw new PreCommandException(esc_html(implode('. >> ', $this->scannedResult)));
         }
+    }
+
+    public function resolveInvolvedPaths(array $cmdArgs, $elfinder): array
+    {
+        $hashes = [];
+
+        foreach (['target', 'dst'] as $key) {
+            if (isset($cmdArgs[$key]) && \is_string($cmdArgs[$key])) {
+                $hashes[] = $cmdArgs[$key];
+            }
+        }
+        foreach (['targets', 'upload_path'] as $key) {
+            if (isset($cmdArgs[$key]) && \is_array($cmdArgs[$key])) {
+                foreach ($cmdArgs[$key] as $hash) {
+                    if (\is_string($hash)) {
+                        $hashes[] = $hash;
+                    }
+                }
+            }
+        }
+
+        $paths = [];
+        foreach (array_unique($hashes) as $hash) {
+            $volume = $elfinder->getVolume($hash);
+            if (!\is_object($volume) || !method_exists($volume, 'getPath')) {
+                continue;
+            }
+            $path = $volume->getPath($hash);
+            if (\is_string($path) && $path !== '') {
+                $paths[] = $path;
+            }
+        }
+
+        return $paths;
+    }
+
+    public function isCommandAllowedForPaths($cmd, array $paths, PermissionsProvider $permissions)
+    {
+        foreach ($paths as $path) {
+            $enabled = $permissions->getEnabledCommandsForPath($path);
+            if (!\in_array($cmd, $enabled, true) && !\in_array('*', $enabled, true)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private function isFileAllowedToOpen($args)

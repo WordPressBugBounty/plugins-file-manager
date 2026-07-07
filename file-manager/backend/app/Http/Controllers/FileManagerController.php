@@ -53,7 +53,7 @@ final class FileManagerController
         );
 
         $finderOptions->setBind(
-            'get.pre file.pre archive.pre back.pre chmod.pre colwidth.pre copy.pre cut.pre duplicate.pre editor.pre
+            'get.pre put.pre file.pre archive.pre back.pre chmod.pre colwidth.pre copy.pre cut.pre duplicate.pre editor.pre
              extract.pre forward.pre fullscreen.pre getfile.pre help.pre home.pre info.pre mkdir.pre mkfile.pre
              netmount.pre netunmount.pre open.pre opendir.pre paste.pre places.pre quicklook.pre reload.pre
              rename.pre resize.pre restore.pre rm.pre search.pre sort.pre up.pre upload.pre view.pre zipdl.pre
@@ -83,10 +83,6 @@ final class FileManagerController
 
         if (fileSystemAdapter()->is_writable(Config::uploadBaseDir() . '/.tmp/')) {
             $finderOptions->setCommonTempPath(Config::uploadBaseDir() . '/.tmp/');
-        }
-
-        if (fileSystemAdapter()->is_writable(Config::uploadBaseDir() . '/.tmb/')) {
-            $finderOptions->setThumbPath(Config::uploadBaseDir() . '/.tmb/');
         }
 
         $allVolumes         = $this->getFileRoots();
@@ -221,10 +217,6 @@ final class FileManagerController
             $this->setAllowedFileType($baseRoot);
         }
 
-        if (fileSystemAdapter()->is_writable(stripslashes($preferences->getRootPath()) . DIRECTORY_SEPARATOR . '.tmbPath')) {
-            $baseRoot->setOption('tmbPath', Config::uploadBaseDir() . '/.tmb/');
-        }
-
         $baseRoot->setAccessControl([$accessControlProvider, 'control']);
         $baseRoot->setAcceptedName([$accessControlProvider, 'validateName']);
         $baseRoot->setDisabled([]);
@@ -243,26 +235,32 @@ final class FileManagerController
 
     private function getUserVolumes()
     {
-        $permissions           = Plugin::instance()->permissions();
+        $permissions = Plugin::instance()->permissions();
+
+        $role             = $permissions->currentUserRole();
+        $permissionByRole = $permissions->getByRole($role);
+        $permissionByUser = $permissions->getByUser($permissions->currentUserID());
+        $publicPath       = $permissions->getPathByFolderOption();
 
         $roots[] = $this->processFileRoot(
-            $permissions->getPathByFolderOption(),
+            $publicPath,
             'Public',
-            $this->getUrlByPath($permissions->getPathByFolderOption())
+            $this->getUrlByPath($publicPath),
+            $permissions->getPublicVolumeDisabledCommands()
         );
 
-        $permissionByRole   = $permissions->getByRole($permissions->currentUserRole());
-        $roots[]            = $this->processFileRoot(
+        $roots[] = $this->processFileRoot(
             $permissionByRole['path'],
-            $permissions->currentUserRole(),
-            $this->getUrlByPath($permissionByRole['path'])
+            $role,
+            $this->getUrlByPath($permissionByRole['path']),
+            $permissions->getRoleVolumeDisabledCommands()
         );
 
-        $permissionByUser   = $permissions->getByUser($permissions->currentUserID());
-        $roots[]            = $this->processFileRoot(
+        $roots[] = $this->processFileRoot(
             $permissionByUser['path'],
             $permissions->currentUser()->display_name,
-            $this->getUrlByPath($permissionByUser['path'])
+            $this->getUrlByPath($permissionByUser['path']),
+            $permissions->getUserVolumeDisabledCommands()
         );
 
         return $roots;
@@ -289,13 +287,14 @@ final class FileManagerController
     /**
      * Create Instance of FileRoot
      *
-     * @param string $path
-     * @param string $alias
-     * @param string $url
+     * @param string     $path
+     * @param string     $alias
+     * @param string     $url
+     * @param array|null $disabledCommands Per-volume disabled-command hint; falls back to global when null.
      *
      * @return FileRoot
      */
-    private function processFileRoot($path, $alias, $url)
+    private function processFileRoot($path, $alias, $url, ?array $disabledCommands = null)
     {
         $permissions           = Plugin::instance()->permissions();
         $accessControlProvider = Plugin::instance()->accessControl();
@@ -308,7 +307,7 @@ final class FileManagerController
         $this->setAllowedFileType($volume);
         $volume->setAccessControl([$accessControlProvider, 'control']);
         $volume->setAcceptedName([$accessControlProvider, 'validateName']);
-        $volume->setDisabled($permissions->getDisabledCommand());
+        $volume->setDisabled($disabledCommands ?? $permissions->getDisabledCommand());
         $volume->setWinHashFix(DIRECTORY_SEPARATOR !== '/');
 
         if (Capabilities::filter(Config::VAR_PREFIX . 'user_can_manage_options')) {
