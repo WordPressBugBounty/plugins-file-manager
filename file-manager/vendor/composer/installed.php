@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'bitapps/file-manager',
-        'pretty_version' => '6.9',
-        'version' => '6.9.0.0',
-        'reference' => '0182b66b2c754221fdf44b4b3af3e186ee48c44a',
+        'pretty_version' => '6.9.1',
+        'version' => '6.9.1.0',
+        'reference' => '63aceca391f693aab0635febd246d872b00ecc1b',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'bitapps/file-manager' => array(
-            'pretty_version' => '6.9',
-            'version' => '6.9.0.0',
-            'reference' => '0182b66b2c754221fdf44b4b3af3e186ee48c44a',
+            'pretty_version' => '6.9.1',
+            'version' => '6.9.1.0',
+            'reference' => '63aceca391f693aab0635febd246d872b00ecc1b',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

@@ -1,4 +1,5 @@
 <?php
+if (!\defined('ABSPATH')) {exit;}
 /* THIS IS A GENERATED FILE. DO NOT EDIT DIRECTLY. */
 $i18n_strings = array(
     '404' => __('404', 'file-manager'),

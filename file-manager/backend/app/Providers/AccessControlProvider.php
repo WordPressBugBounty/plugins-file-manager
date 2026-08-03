@@ -12,6 +12,21 @@ use Exception;
 
 class AccessControlProvider
 {
+    /**
+     * Navigation/utility commands that read no file content and mutate nothing.
+     * The gate binds to `*.pre` (fires for every command), so these are passed
+     * explicitly to keep tree/URL browsing working for restricted users.
+     */
+    public const EXEMPT_COMMANDS = ['open', 'search', 'subdirs', 'url', 'abort', 'callback'];
+
+    /**
+     * Commands the connector-level backstop must NOT enforce. `file` (read) is
+     * authorized only by the `*.pre` bind: its path-aware `download`-grant check
+     * needs the resolved target volume, which does not exist until run() builds
+     * elFinder — a connector check that lacks those arguments can only wrongly deny it.
+     */
+    public const CONNECTOR_UNCHECKED_COMMANDS = ['file'];
+
     public $settings;
 
     private $maliciousPatterns = [
@@ -73,9 +88,22 @@ class AccessControlProvider
         return ! (strpos($name, '.') === 0 && !$this->settings->isHiddenFolderAllowed());
     }
 
+    /**
+     * Whether the connector may enforce this command before elFinder runs.
+     * The authoritative, argument-complete gate is the `*.pre` bind inside run().
+     *
+     * @param string $command
+     *
+     * @return bool
+     */
+    public function isConnectorEnforceable($command)
+    {
+        return $command !== '' && !\in_array($command, self::CONNECTOR_UNCHECKED_COMMANDS, true);
+    }
+
     public function checkPermission($command, ...$args)
     {
-        if (\in_array($command, ['open', 'search'])) {
+        if (\in_array($command, self::EXEMPT_COMMANDS, true)) {
             return;
         }
 
@@ -112,10 +140,6 @@ class AccessControlProvider
                     )
                     : __("You don't have permission to do that here.", 'file-manager');
             }
-        }
-
-        if ($command == 'file' && $this->isFileAllowedToOpen($args)) {
-            $error = '';
         }
 
         try {
@@ -280,26 +304,6 @@ class AccessControlProvider
         }
 
         return true;
-    }
-
-    private function isFileAllowedToOpen($args)
-    {
-        if (isset($args[1]) && $args[1] instanceof elFinder) {
-            $volume         = $args[1]->getVolume($args[0]['target']);
-            $file           = $volume->getPath($args[0]['target']);
-            $fileName       = wp_basename($file);
-            $fileTypeAndExt = wp_check_filetype_and_ext($file, $fileName);
-            if (isset($fileTypeAndExt['ext'], $fileTypeAndExt['type'])) {
-                $fileType        = str_replace('/' . $fileTypeAndExt['ext'], '', $fileTypeAndExt['type']);
-                $enabledFileType = Plugin::instance()->permissions()->getEnabledFileType();
-
-                if (\in_array($fileType, $enabledFileType)) {
-                    return true;
-                }
-            }
-        }
-
-        return false;
     }
 
     private function scanForPattern($content, $fileName)
