@@ -61,17 +61,17 @@
         },
         {
             "name": "bitapps/wp-kit",
-            "version": "2.2",
-            "version_normalized": "2.2.0.0",
+            "version": "2.3.1",
+            "version_normalized": "2.3.1.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/Bit-Apps-Pro/wp-kit.git",
-                "reference": "6052fcfd1b94ccb452d2cb4ecfd93e63617503e3"
+                "url": "https://github.com/bit-apps-pro/wp-kit.git",
+                "reference": "93e3fc62eb34e44394be87bbee8480e196275d75"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Bit-Apps-Pro/wp-kit/zipball/6052fcfd1b94ccb452d2cb4ecfd93e63617503e3",
-                "reference": "6052fcfd1b94ccb452d2cb4ecfd93e63617503e3",
+                "url": "https://api.github.com/repos/bit-apps-pro/wp-kit/zipball/93e3fc62eb34e44394be87bbee8480e196275d75",
+                "reference": "93e3fc62eb34e44394be87bbee8480e196275d75",
                 "shasum": ""
             },
             "require": {
@@ -83,7 +83,7 @@
                 "phpcompatibility/phpcompatibility-wp": "*",
                 "sirbrillig/phpcs-variable-analysis": "*"
             },
-            "time": "2025-11-25T05:45:21+00:00",
+            "time": "2026-07-19T05:39:32+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -107,8 +107,8 @@
                 "wp"
             ],
             "support": {
-                "issues": "https://github.com/Bit-Apps-Pro/wp-kit/issues",
-                "source": "https://github.com/Bit-Apps-Pro/wp-kit/tree/2.2"
+                "issues": "https://github.com/bit-apps-pro/wp-kit/issues",
+                "source": "https://github.com/bit-apps-pro/wp-kit/tree/2.3.1"
             },
             "install-path": "../bitapps/wp-kit"
         },
@@ -231,17 +231,17 @@
         },
         {
             "name": "studio-42/elfinder",
-            "version": "2.1.69",
-            "version_normalized": "2.1.69.0",
+            "version": "2.1.70",
+            "version_normalized": "2.1.70.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Studio-42/elFinder.git",
-                "reference": "8f2c3ffafcdd52cf4515f1eec172f4eee44552ad"
+                "reference": "e7ea668fd569fc9903fb1c431d47d58f2daad2f2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Studio-42/elFinder/zipball/8f2c3ffafcdd52cf4515f1eec172f4eee44552ad",
-                "reference": "8f2c3ffafcdd52cf4515f1eec172f4eee44552ad",
+                "url": "https://api.github.com/repos/Studio-42/elFinder/zipball/e7ea668fd569fc9903fb1c431d47d58f2daad2f2",
+                "reference": "e7ea668fd569fc9903fb1c431d47d58f2daad2f2",
                 "shasum": ""
             },
             "require": {
@@ -253,7 +253,7 @@
                 "kunalvarma05/dropbox-php-sdk": "VolumeDriver `Dropbox`2 require `kunalvarma05/dropbox-php-sdk.",
                 "nao-pon/flysystem-google-drive": "require in GoogleDrive network volume mounting with Flysystem."
             },
-            "time": "2026-05-07T12:53:30+00:00",
+            "time": "2026-08-03T12:51:01+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -290,7 +290,7 @@
             "homepage": "http://elfinder.org",
             "support": {
                 "issues": "https://github.com/Studio-42/elFinder/issues",
-                "source": "https://github.com/Studio-42/elFinder/tree/2.1.69"
+                "source": "https://github.com/Studio-42/elFinder/tree/2.1.70"
             },
             "funding": [
                 {

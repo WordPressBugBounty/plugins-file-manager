@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'bitapps/file-manager',
-        'pretty_version' => '6.9.1',
-        'version' => '6.9.1.0',
-        'reference' => '63aceca391f693aab0635febd246d872b00ecc1b',
+        'pretty_version' => '6.9.2',
+        'version' => '6.9.2.0',
+        'reference' => '9b9a8b6f1b171c28757a7f8e6e21420059890659',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'bitapps/file-manager' => array(
-            'pretty_version' => '6.9.1',
-            'version' => '6.9.1.0',
-            'reference' => '63aceca391f693aab0635febd246d872b00ecc1b',
+            'pretty_version' => '6.9.2',
+            'version' => '6.9.2.0',
+            'reference' => '9b9a8b6f1b171c28757a7f8e6e21420059890659',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -29,9 +29,9 @@
             'dev_requirement' => false,
         ),
         'bitapps/wp-kit' => array(
-            'pretty_version' => '2.2',
-            'version' => '2.2.0.0',
-            'reference' => '6052fcfd1b94ccb452d2cb4ecfd93e63617503e3',
+            'pretty_version' => '2.3.1',
+            'version' => '2.3.1.0',
+            'reference' => '93e3fc62eb34e44394be87bbee8480e196275d75',
             'type' => 'library',
             'install_path' => __DIR__ . '/../bitapps/wp-kit',
             'aliases' => array(),
@@ -56,9 +56,9 @@
             'dev_requirement' => false,
         ),
         'studio-42/elfinder' => array(
-            'pretty_version' => '2.1.69',
-            'version' => '2.1.69.0',
-            'reference' => '8f2c3ffafcdd52cf4515f1eec172f4eee44552ad',
+            'pretty_version' => '2.1.70',
+            'version' => '2.1.70.0',
+            'reference' => 'e7ea668fd569fc9903fb1c431d47d58f2daad2f2',
             'type' => 'library',
             'install_path' => __DIR__ . '/../studio-42/elfinder',
             'aliases' => array(),

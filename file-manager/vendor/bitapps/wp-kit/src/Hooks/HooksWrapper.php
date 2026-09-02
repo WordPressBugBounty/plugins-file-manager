@@ -14,11 +14,11 @@ final class HooksWrapper
      * @param mixed  $arg Optional. Additional arguments which
      *                    are passed on to the functions hooked to the action. Default empty.
      *
-     * @return mixed
+     * @return void
      */
     public function doAction($tag, ...$arg)
     {
-        return do_action($tag, ...$arg);
+        do_action($tag, ...$arg);
     }
 
     /**
@@ -76,6 +76,21 @@ final class HooksWrapper
     public function addFilter($tag, $functionToAdd, $priority = 10, $acceptedArgs = 1)
     {
         return add_filter($tag, $functionToAdd, $priority, $acceptedArgs);
+    }
+
+    /**
+     * A wrapper for remove_filter().
+     *
+     * @param string   $tag              the filter hook to which the function to be removed is hooked
+     * @param callable $functionToRemove the callback to be removed from running when the filter is applied
+     * @param int      $priority         Optional. The exact priority used when adding
+     *                                   the original filter callback. Default 10.
+     *
+     * @return bool — Whether the function existed before it was removed
+     */
+    public function removeFilter($tag, $functionToRemove, $priority = 10)
+    {
+        return remove_filter($tag, $functionToRemove, $priority);
     }
 
     /**
