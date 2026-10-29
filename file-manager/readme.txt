@@ -4,8 +4,8 @@ Contributors: bitpressadmin, akaioum, aihimel
 Tags: file manager, wp file manager, wordpress file manager, files, ftp
 Requires at least: 5.0
 Tested up to: 7.1
-Requires PHP: 7.4
-Stable tag: 6.9.2
+Requires PHP: 8.0
+Stable tag: 7.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -285,6 +285,18 @@ Yes, file/folder permission can be changed like cPanel and other hosting managem
 
 Yes, It is possible to edit writeable files in the wordpress directory using code editor. This plugin includes multiple code editing like "Ace Editor", "CodeMirror" and Text Editor.
 
+= How do I restrict the frontend file manager to specific users or folders? =
+
+Add a small PHP snippet (theme `functions.php` or a code snippets plugin) using these filters. Each one can both grant and deny, and each receives `string $context` (`'frontend'` or `'admin'`) as its last argument.
+
+* `bitapps_fm_can_access_frontend( bool $allowed, WP_User $user, string $context )`: whether the visitor may use the `[file-manager]` shortcode at all.
+* `bitapps_fm_file_roots( FileRoot[] $roots, WP_User $user, string $context )`: the folders guests and non-admin users see; any path is allowed.
+* `bitapps_fm_can_run_command( bool $authorized, string $cmd, string[] $paths, WP_User $user, string $context )`: final say on every command (upload, download, delete, ...).
+* `bitapps_fm_file_access( ?bool $result, string $attr, string $path, string $relPath, ?bool $isDir, string $context )`: per-file read/write/locked/hidden attributes.
+* `bitapps_fm_toolbar_commands( string[] $commands, WP_User $user, string $context )`: which toolbar and context-menu buttons are shown.
+
+The full reference, the gotchas and a complete example (a board-members-only "Archief" folder) are at https://github.com/Bit-Apps-Pro/file-manager/blob/main/docs/hooks.md
+
 == Screenshots ==
 
 1. Overall View
@@ -338,6 +350,17 @@ This plugin sends data to external services for certain features. Below is a sum
 * Privacy: https://pixoeditor.com/privacy-policy/
 
 == Changelog ==
+
+= 7.0 =
+- New: Developer filters to restrict or extend the file manager from a snippet, e.g. a members-only folder. Each one can grant or deny and receives the request context (`frontend` or `admin`). See the FAQ.
+- New: `bitapps_fm_can_access_frontend` filter decides whether a visitor may use the `[file-manager]` shortcode.
+- New: `bitapps_fm_file_roots` filter sets the folders guests and non-admin users see.
+- New: `bitapps_fm_can_run_command` filter has the final say on every command (upload, download, delete, ...).
+- New: `bitapps_fm_file_access` filter controls per-file read, write, locked and hidden attributes.
+- New: `bitapps_fm_toolbar_commands` filter picks which toolbar and context-menu buttons are shown.
+- Change: Allowed file types, upload size limit and hidden-file rules now also apply to the guest volume.
+- Fix: Downloading a large folder as a zip uses far less memory, so it no longer fails with an error on hosts with a low PHP memory limit.
+- Change: Requires PHP 8.0 or later.
 
 = 6.9.2 =
 - Security: Updated elFinder to 2.1.70 to fix an SSRF vulnerability.

@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit0d81bcdb0e4fc25bcb89dd6805f2110c
+class ComposerStaticInitd3a3dc654cb6e2a3c0b1cc63cd20630b
 {
     public static $prefixLengthsPsr4 = array (
         'T' =>
@@ -63,6 +63,7 @@ class ComposerStaticInit0d81bcdb0e4fc25bcb89dd6805f2110c
         'BitApps\\FM\\Http\\Controllers\\SettingsController' => __DIR__ . '/../..' . '/backend/app/Http/Controllers/SettingsController.php',
         'BitApps\\FM\\Http\\Controllers\\TelemetryPopupController' => __DIR__ . '/../..' . '/backend/app/Http/Controllers/TelemetryPopupController.php',
         'BitApps\\FM\\Http\\Middleware\\CapCheckerMiddleware' => __DIR__ . '/../..' . '/backend/app/Http/Middleware/CapCheckerMiddleware.php',
+        'BitApps\\FM\\Http\\Middleware\\FrontendAccessMiddleware' => __DIR__ . '/../..' . '/backend/app/Http/Middleware/FrontendAccessMiddleware.php',
         'BitApps\\FM\\Http\\Middleware\\NonceCheckerMiddleware' => __DIR__ . '/../..' . '/backend/app/Http/Middleware/NonceCheckerMiddleware.php',
         'BitApps\\FM\\Http\\Requests\\Log\\DeleteLogRequest' => __DIR__ . '/../..' . '/backend/app/Http/Requests/Log/DeleteLogRequest.php',
         'BitApps\\FM\\Http\\Requests\\Permissions\\AddUserPermissionRequest' => __DIR__ . '/../..' . '/backend/app/Http/Requests/Permissions/AddUserPermissionRequest.php',
@@ -91,9 +92,12 @@ class ComposerStaticInit0d81bcdb0e4fc25bcb89dd6805f2110c
         'BitApps\\FM\\Providers\\AccessControlProvider' => __DIR__ . '/../..' . '/backend/app/Providers/AccessControlProvider.php',
         'BitApps\\FM\\Providers\\FileEditValidator' => __DIR__ . '/../..' . '/backend/app/Providers/FileEditValidator.php',
         'BitApps\\FM\\Providers\\FileManager\\ClientOptions' => __DIR__ . '/../..' . '/backend/app/Providers/FileManager/ClientOptions.php',
+        'BitApps\\FM\\Providers\\FileManager\\DownloadNotifyCookie' => __DIR__ . '/../..' . '/backend/app/Providers/FileManager/DownloadNotifyCookie.php',
         'BitApps\\FM\\Providers\\FileManager\\FileManagerProvider' => __DIR__ . '/../..' . '/backend/app/Providers/FileManager/FileManagerProvider.php',
         'BitApps\\FM\\Providers\\FileManager\\FileRoot' => __DIR__ . '/../..' . '/backend/app/Providers/FileManager/FileRoot.php',
         'BitApps\\FM\\Providers\\FileManager\\FinderConnector' => __DIR__ . '/../..' . '/backend/app/Providers/FileManager/FinderConnector.php',
+        'BitApps\\FM\\Providers\\FileManager\\LocalFileSystemDriver' => __DIR__ . '/../..' . '/backend/app/Providers/FileManager/LocalFileSystemDriver.php',
+        'BitApps\\FM\\Providers\\FileManager\\LowMemoryArchiveWalk' => __DIR__ . '/../..' . '/backend/app/Providers/FileManager/LowMemoryArchiveWalk.php',
         'BitApps\\FM\\Providers\\FileManager\\Options' => __DIR__ . '/../..' . '/backend/app/Providers/FileManager/Options.php',
         'BitApps\\FM\\Providers\\HookProvider' => __DIR__ . '/../..' . '/backend/app/Providers/HookProvider.php',
         'BitApps\\FM\\Providers\\InstallerProvider' => __DIR__ . '/../..' . '/backend/app/Providers/InstallerProvider.php',
@@ -110,7 +114,21 @@ class ComposerStaticInit0d81bcdb0e4fc25bcb89dd6805f2110c
         'BitApps\\FM\\Vendor\\BitApps\\WPDatabase\\QueryBuilder' => __DIR__ . '/..' . '/bitapps/wp-database/src/QueryBuilder.php',
         'BitApps\\FM\\Vendor\\BitApps\\WPDatabase\\Relations' => __DIR__ . '/..' . '/bitapps/wp-database/src/Relations.php',
         'BitApps\\FM\\Vendor\\BitApps\\WPDatabase\\Schema' => __DIR__ . '/..' . '/bitapps/wp-database/src/Schema.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Cache\\Cache' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Cache/Cache.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Cache\\CacheManager' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Cache/CacheManager.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Cache\\Contracts\\Store' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Cache/Contracts/Store.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Cache\\Repository' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Cache/Repository.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Cache\\Stores\\ArrayStore' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Cache/Stores/ArrayStore.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Cache\\Stores\\FileStore' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Cache/Stores/FileStore.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Cache\\Stores\\TransientStore' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Cache/Stores/TransientStore.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Cache\\Stores\\WpObjectCacheStore' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Cache/Stores/WpObjectCacheStore.php',
         'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Configs\\JsonConfig' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Configs/JsonConfig.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Container\\Application' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Container/Application.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Container\\Container' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Container/Container.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Container\\Exceptions\\BindingResolutionException' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Container/Exceptions/BindingResolutionException.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Container\\Exceptions\\ContainerException' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Container/Exceptions/ContainerException.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Container\\ServiceProvider' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Container/ServiceProvider.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Cron\\Scheduler' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Cron/Scheduler.php',
         'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Helpers\\Arr' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Helpers/Arr.php',
         'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Helpers\\DateTimeHelper' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Helpers/DateTimeHelper.php',
         'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Helpers\\JSON' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Helpers/JSON.php',
@@ -119,20 +137,38 @@ class ComposerStaticInit0d81bcdb0e4fc25bcb89dd6805f2110c
         'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Hooks\\HooksWrapper' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Hooks/HooksWrapper.php',
         'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Http\\Client\\Http' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Http/Client/Http.php',
         'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Http\\Client\\HttpClient' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Http/Client/HttpClient.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Http\\Detection\\ClientIpResolver' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Http/Detection/ClientIpResolver.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Http\\Detection\\UserAgent' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Http/Detection/UserAgent.php',
         'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Http\\IpTool' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Http/IpTool.php',
         'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Http\\RequestType' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Http/RequestType.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Http\\Request\\InteractsWithHeaders' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Http/Request/InteractsWithHeaders.php',
         'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Http\\Request\\Request' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Http/Request/Request.php',
         'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Http\\Request\\Validator\\RuleInterface' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Http/Request/Validator/RuleInterface.php',
         'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Http\\Response' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Http/Response.php',
         'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Http\\Router\\APIRouter' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Http/Router/APIRouter.php',
         'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Http\\Router\\AjaxRouter' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Http/Router/AjaxRouter.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Http\\Router\\Emitter\\AjaxResponseEmitter' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Http/Router/Emitter/AjaxResponseEmitter.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Http\\Router\\Emitter\\ApiResponseEmitter' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Http/Router/Emitter/ApiResponseEmitter.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Http\\Router\\Emitter\\RawResponseEmitter' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Http/Router/Emitter/RawResponseEmitter.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Http\\Router\\Emitter\\ResponseEmitter' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Http/Router/Emitter/ResponseEmitter.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Http\\Router\\Emitter\\StaticResponseEmitter' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Http/Router/Emitter/StaticResponseEmitter.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Http\\Router\\MiddlewareConfigurationException' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Http/Router/MiddlewareConfigurationException.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Http\\Router\\MiddlewareRegistry' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Http/Router/MiddlewareRegistry.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Http\\Router\\ResponseEnvelope' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Http/Router/ResponseEnvelope.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Http\\Router\\RewriteRuleSet' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Http/Router/RewriteRuleSet.php',
         'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Http\\Router\\Route' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Http/Router/Route.php',
         'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Http\\Router\\RouteBase' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Http/Router/RouteBase.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Http\\Router\\RouteBlockedException' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Http/Router/RouteBlockedException.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Http\\Router\\RoutePattern' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Http/Router/RoutePattern.php',
         'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Http\\Router\\RouteRegister' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Http/Router/RouteRegister.php',
         'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Http\\Router\\Router' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Http/Router/Router.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Http\\Router\\StaticRouter' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Http/Router/StaticRouter.php',
         'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Installer' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Installer.php',
         'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Migration\\Migration' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Migration/Migration.php',
         'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Migration\\MigrationHelper' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Migration/MigrationHelper.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Settings\\SettingField' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Settings/SettingField.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Settings\\SettingsRepository' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Settings/SettingsRepository.php',
+        'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Settings\\SettingsSchema' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Settings/SettingsSchema.php',
         'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Shortcode\\Shortcode' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Shortcode/Shortcode.php',
         'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Shortcode\\ShortcodeWrapper' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Shortcode/ShortcodeWrapper.php',
         'BitApps\\FM\\Vendor\\BitApps\\WPKit\\Utils\\Capabilities' => __DIR__ . '/..' . '/bitapps/wp-kit/src/Utils/Capabilities.php',
@@ -239,9 +275,9 @@ class ComposerStaticInit0d81bcdb0e4fc25bcb89dd6805f2110c
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit0d81bcdb0e4fc25bcb89dd6805f2110c::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit0d81bcdb0e4fc25bcb89dd6805f2110c::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit0d81bcdb0e4fc25bcb89dd6805f2110c::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitd3a3dc654cb6e2a3c0b1cc63cd20630b::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitd3a3dc654cb6e2a3c0b1cc63cd20630b::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitd3a3dc654cb6e2a3c0b1cc63cd20630b::$classMap;
 
         }, null, ClassLoader::class);
     }

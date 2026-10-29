@@ -21,13 +21,15 @@ class Config
 
     const VAR_PREFIX = 'bitapps_fm_';
 
-    const VERSION = '6.9.2';
+    const DRIVER_PREFIX = 'BitAppsFm';
 
-    const VERSION_ID = 692;
+    const VERSION = '7.0';
+
+    const VERSION_ID = 700;
 
     const DB_VERSION = '1.0';
 
-    const REQUIRED_PHP_VERSION = '7.4';
+    const REQUIRED_PHP_VERSION = '8.0';
 
     const REQUIRED_WP_VERSION = '5.0';
 
